@@ -293,10 +293,10 @@ The repository also includes the 14-lab progression implementing each concept st
 
 ## Team Members
 
-- **Amrutavarshini B** (01FE23BCI024)
-- **Pooja Pattar** (01FE23BCI058)
-- **Vaishnavi Pagad** (01FE23BCI063)
-- **Vaishnavi Kudlamath** (01FE23BCI012)
+- **Amrutavarshini B**
+- **Pooja Pattar**
+- **Vaishnavi Pagad**
+- **Vaishnavi Kudlamath**
 
 ---
 
