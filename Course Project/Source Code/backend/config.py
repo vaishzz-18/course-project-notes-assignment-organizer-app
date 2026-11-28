@@ -3,7 +3,9 @@ from typing import Optional
 from pydantic_settings import BaseSettings
 from pathlib import Path
 
-BASE_DIR = Path(__file__).parent.parent
+BASE_DIR = Path(__file__).resolve().parent
+if not (BASE_DIR / "data").exists() and (BASE_DIR.parent / "data").exists():
+    BASE_DIR = BASE_DIR.parent
 
 class Settings(BaseSettings):
     APP_NAME: str = "Classroom — Course Organizer"
