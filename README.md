@@ -1,129 +1,136 @@
-# apniLeap AURA — Autonomous Multi-Agent Academic Operations & Intelligence Platform
+# Course Project, Notes & Assignment Organizer
 
-<p align="center">
-  <img src="docs/faculty-dashboard.png" alt="AURA Platform Banner" width="100%" />
-</p>
+[![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115.0-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-FF6F00?style=flat-square&logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
+[![FastMCP](https://img.shields.io/badge/Protocol-FastMCP-8A2BE2?style=flat-square)](https://modelcontextprotocol.io/)
+[![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini-4285F4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev/)
+[![Tests](https://img.shields.io/badge/Tests-154%20passed-brightgreen?style=flat-square&logo=pytest&logoColor=white)]()
 
-<p align="center">
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
-  <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-0.115.0-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
-  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-18.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" /></a>
-  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" /></a>
-  <a href="https://langchain-ai.github.io/langgraph/"><img src="https://img.shields.io/badge/Orchestration-LangGraph-FF6F00?style=for-the-badge&logo=langchain&logoColor=white" alt="LangGraph" /></a>
-  <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/Protocol-FastMCP-8A2BE2?style=for-the-badge&logo=protocol&logoColor=white" alt="FastMCP" /></a>
-  <a href="https://ai.google.dev/"><img src="https://img.shields.io/badge/AI-Google%20Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Google Gemini" /></a>
-  <a href="#"><img src="https://img.shields.io/badge/Tests-154%20Passed%20(100%25)-brightgreen?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests" /></a>
-</p>
+An autonomous, agentic system built to handle the chaotic parts of running university engineering courses: keeping lecture materials version-controlled, automating initial assignment grading against detailed rubrics, checking for code plagiarism, and keeping tabs on student capstone milestones.
+
+Everything is orchestrated using **LangGraph** workflows, exposed through **FastMCP** tools, and built around a strict safety rule: **AI agents propose drafts and run sanity checks, but an actual human professor always has the final say before anything gets published.**
 
 ---
 
-## 📌 Executive Summary
+## Why We Built This
 
-**apniLeap AURA (Academic Unified Resource Agent)** is a production-grade multi-agent autonomous platform designed to streamline course delivery, academic knowledge curation, and evaluation workflows in higher engineering education. Built with **FastAPI**, **React + TypeScript**, **LangGraph**, and the **Model Context Protocol (FastMCP)**, AURA coordinates seven specialized agents to automate assignment lifecycles, cross-document semantic search, pairwise plagiarism screening, and rubric-governed grading.
+Anyone who has taken or taught an engineering course knows the drill:
+- Syllabus notes and lecture slides get scattered across emails, chat groups, and shared drives, leaving students unsure which version is the real one.
+- Grading dozens or hundreds of programming assignments by hand against multi-criterion rubrics takes days, and consistency starts slipping halfway through the pile.
+- Simple LLM prompts hallucinate marks, give generic feedback, or fail at basic arithmetic (like making sure individual criteria add up to the total).
+- Pairwise code similarity checks often get pushed aside because running them manually takes too long.
+- Student project teams go dark for weeks until the deadline panic hits.
 
-### The Governing Design Principle
-> *"Agents explore, extract, calculate, and draft; a named human instructor inspects, overrides, and approves."*  
-> No autonomous agent can publish a grade or modify student records without an authenticated faculty signature at the Human-in-the-Loop Approval Gate.
+We wanted to solve this by building a dedicated multi-agent system where specialized agents handle specific tasks (intake, similarity scanning, rubric evaluation, document versioning), while keeping a hard human-in-the-loop checkpoint at every critical stage.
 
 ---
 
-## 📸 Platform Visual Showcase
+## Quick Tour (Screenshots)
 
-### 01. Faculty Command Dashboard
-> **Centralized course oversight, student roster performance, real-time submission metrics, and pending grade approval queues.**
+Here is what the application looks like in action:
+
+### 01. Faculty Dashboard
+Central command for instructors: track active courses, review real-time submission numbers, and see which evaluations are waiting for faculty review.
 
 ![Faculty Dashboard](docs/faculty-dashboard.png)
 
----
-
-### 02. Student Academic Portal
-> **Personalized student workspace for enrolled courses, lecture notes, deadlines, submission receipts, and continuous milestone tracking.**
+### 02. Student Portal
+The student view: clean access to enrolled courses, official course notes, upcoming assignment deadlines, and project milestones.
 
 ![Student Dashboard](docs/student-dashboard.png)
 
----
+### 03. Assignment Submissions & Plagiarism Screening
+Automated student intake with SHA-256 file integrity checks, deadline calculation, and automatic pairwise TF-IDF plagiarism scanning.
 
-### 03. AI-Powered Assignment Intake & Plagiarism Screening
-> **Automated submission pipeline with SHA-256 tamper-evident integrity receipts, late-submission penalty delta computation, and pairwise TF-IDF plagiarism scanning.**
+![Assignment Evaluation](docs/faculty-assignment-evaluation.png)
 
-![AI-Powered Assignment Evaluation](docs/faculty-assignment-evaluation.png)
+### 04. AI Grading with Human Approval Gate
+The evaluation engine grades submissions criterion by criterion using Google Gemini, citing exact lines of evidence from the student's code. Faculty can inspect the reasoning, adjust any score, and approve or reject the draft.
 
----
+![AI Grading and Approval](docs/ai-grading-and-approval.png)
 
-### 04. Rubric Grading & Human-in-the-Loop Faculty Approval
-> **Criterion-by-criterion rubric scoring powered by Google Gemini, paired with strict score caps, traceable evidence citations, faculty overrides, and atomic rollbacks.**
-
-![AI Grading & Approval](docs/ai-grading-and-approval.png)
-
----
-
-### 05. AI Curriculum Assistant & RAG Knowledge Search
-> **Context-grounded natural language query engine retrieving authoritative course notes, syllabus guidelines, and grading policies using 768-dimensional vector embeddings.**
+### 05. AI Curriculum Assistant
+A natural language assistant backed by vector retrieval (768-dimensional embeddings) so students and faculty can query official course materials, policies, and rubric requirements.
 
 ![AI Curriculum Assistant](docs/ai-curriculum-assistant.png)
 
----
-
-### 06. Capstone Project Tracking & GitHub Integration
-> **Continuous team project monitoring linking GitHub repositories, sprint deliverables, health indicators (green/amber/red), and direct faculty code critique.**
+### 06. Project Milestone Tracking & GitHub Integration
+Keep semester-long group projects on schedule. Tracks linked GitHub repos, sprint checkpoints, and health indicators (green / amber / red).
 
 ![Project Milestone Tracking](docs/project-milestone-tracking.png)
 
----
-
-### 07. Course Materials & Versioned Document Management
-> **Hierarchical syllabus organization with parent-child version control, PDF/DOCX ingestion, and one-click rollback of published course materials.**
+### 07. Course Materials & Version Control
+Organize course content unit by unit. Documents support full version history and rollback, so accidental overwrites never lose lecture content.
 
 ![Course Materials Management](docs/course-materials-management.png)
 
 ---
 
-## 🏛️ System Architecture
+## How It Works (The Multi-Agent System)
 
-AURA is architected with a decoupled multi-agent runtime governed by a centralized StateGraph orchestration engine:
+Instead of relying on one massive prompt, the system breaks academic operations down into seven focused agents:
+
+1. **Coordinator Agent:** Supervises incoming requests, handles session state, and routes work to the right specialist.
+2. **Notes Repository Agent:** Ingests syllabus PDFs and notes, generates unit outlines, maintains version history, and runs vector semantic search.
+3. **Assignment Distribution Agent:** Builds assignment briefs and validates that rubric criterion point values sum up correctly.
+4. **Submission Collection Agent:** Verifies timestamps, computes late-submission deltas, and generates SHA-256 integrity checksums.
+5. **Similarity & Plagiarism Agent:** Runs cross-submission tokenization and cosine similarity checks to flag matching code blocks for faculty review.
+6. **Grading Assistance Agent:** Evaluates student code against each rubric criterion, calculates points, cites evidence, and stages draft feedback.
+7. **Project Milestone Agent:** Integrates with team GitHub repositories to monitor commit pace and track project health.
+
+### The Invariant We Never Break
+> **Agents propose, calculate, and flag. A named faculty member approves.**  
+> Autonomous agents cannot directly release grades or change published records without an explicit instructor sign-off.
+
+---
+
+## System Architecture
 
 ```mermaid
 flowchart TD
-    subgraph ClientLayer["Client Layer (React 18 + TypeScript)"]
+    subgraph ClientLayer["Frontend (React 18 + TypeScript)"]
         WebPortal["Academic Web Portal"]
         Workbench["Curriculum Lab Workbench"]
     end
 
-    subgraph GatewayLayer["API & Security Gateway"]
-        Gateway["FastAPI REST Gateway :8000"]
-        Auth["JWT Role-Based Access Control (Admin / Faculty / Student)"]
+    subgraph GatewayLayer["API Gateway (FastAPI)"]
+        Gateway["REST API Gateway :8000"]
+        Auth["JWT Role-Based Access Control"]
     end
 
-    subgraph AgenticLayer["Agentic Orchestration Layer"]
-        Orchestrator["AURA Coordinator & Supervisor"]
-        LangGraph["LangGraph Cyclic StateGraph Engine"]
-        Swarm["Parallel Worker Swarm (asyncio.Semaphore)"]
+    subgraph AgenticLayer["Orchestration Engine"]
+        Orchestrator["Workflow Coordinator"]
+        LangGraph["LangGraph StateGraph Engine"]
+        Swarm["Parallel Worker Swarm"]
     end
 
-    subgraph SpecialistLayer["Specialized Agent Collective"]
-        NotesAgent["Notes & Knowledge Agent"]
-        DistAgent["Assignment Distribution Agent"]
-        IntakeAgent["Submission & Intake Agent"]
-        SimAgent["Similarity & Plagiarism Agent"]
-        GradeAgent["Grading & Feedback Agent"]
-        ProjectAgent["Project & Milestone Agent"]
+    subgraph SpecialistLayer["Specialized Agents"]
+        NotesAgent["Notes Agent"]
+        DistAgent["Assignment Agent"]
+        IntakeAgent["Submission Agent"]
+        SimAgent["Plagiarism Agent"]
+        GradeAgent["Grading Agent"]
+        ProjectAgent["Milestones Agent"]
     end
 
-    subgraph MCPLayer["FastMCP Protocol Layer"]
-        MCPServer["FastMCP Standalone Server :8001"]
+    subgraph MCPLayer["FastMCP Layer"]
+        MCPServer["FastMCP Server :8001"]
         MCPConnector["MCP Client Connector"]
     end
 
-    subgraph DataLayer["Storage & Vector Infrastructure"]
-        DB[("Relational DB (SQLite / PostgreSQL)")]
-        VectorStore[("Document Chunk Embeddings (768-dim)")]
-        FileStore[("Encrypted Local / S3 File Store")]
-        AuditStore[("Tamper-Evident Audit Logs")]
+    subgraph DataLayer["Storage Layer"]
+        DB[("Relational DB (SQLite / Postgres)")]
+        VectorStore[("Vector Embeddings (768-dim)")]
+        FileStore[("File Storage")]
+        AuditStore[("Audit Logs")]
     end
 
-    subgraph Governance["Governance & Human-in-the-Loop"]
+    subgraph Governance["Human-in-the-Loop"]
         ApprovalGate{"Faculty Approval Gate"}
-        HumanReview(["Named Instructor Sign-Off"])
+        HumanReview(["Instructor Review & Sign-Off"])
     end
 
     WebPortal <--> Gateway
@@ -153,86 +160,58 @@ flowchart TD
     GradeAgent <--> DB
     GradeAgent --> ApprovalGate
     ApprovalGate <--> HumanReview
-    HumanReview -->|"Approved & Published"| DB
+    HumanReview -->|"Approved and Signed"| DB
 ```
 
 ---
 
-## 🤖 The Seven Autonomous Agents
+## Engineering Details
 
-| Agent Name | Primary Responsibility | Technical Mechanics & Tools |
-|---|---|---|
-| **1. Coordinator Agent** | Supervise workflow execution, route requests, enforce authorization | State router, session management, error boundary handlers |
-| **2. Notes Repository Agent** | Document parsing, outline synthesis, parent-child version lineage | Text/PDF chunking, 768-dim vector embeddings, rollback service |
-| **3. Assignment Distribution Agent** | Generate structured briefs, validate rubric consistency | Pydantic v2 schemas, mathematical constraint verification |
-| **4. Submission Collection Agent** | Timestamp verification, late delta deduction, cryptographic receipting | SHA-256 file hashing, idempotent upload deduplication |
-| **5. Plagiarism & Similarity Agent** | Cross-submission pairwise scanning, anomalous pattern detection | TF-IDF tokenization, cosine similarity, highlight mapping |
-| **6. Grading Assistance Agent** | Rubric-criterion evaluation, score proposal, feedback synthesis | Google Gemini 3.1 LLM, bounded scoring, evidence citations |
-| **7. Project Milestone Agent** | Team tracking, GitHub repo health inspection, sprint checkpoints | GitHub REST API integration, commit velocity, milestone metrics |
+- **Deterministic Math:** LLMs are notorious for adding scores incorrectly. In this system, arithmetic (penalties, sums, percentages) is computed purely in typed Python functions, never left to the language model.
+- **Self-Healing Graph:** Built on a 9-node cyclic LangGraph. If a validation check fails (e.g. malformed submission or unparseable output), the graph executes a targeted retry back-edge with bounded attempts before escalating.
+- **FastMCP Protocol:** Exposes internal course tools through the Model Context Protocol using custom URIs (`notes://`, `rubric://`, `assignment://`, `milestones://`).
+- **Audit Trails:** Every agent run, input payload, and rubric change is logged with PII scrubbing for compliance and review.
 
 ---
 
-## ⚡ Core Technical Innovations
+## Tech Stack
 
-### 1. LangGraph Cyclic Orchestration Engine
-Rather than relying on linear chains, AURA utilizes a 9-node cyclic StateGraph. When an evaluator agent encounters an ambiguous submission or a validation error, the graph dynamically executes a self-healing retry back-edge with bounded iterations before escalating to a human instructor.
-
-### 2. FastMCP Standard Protocol Integration
-All course operations are exposed through the **Model Context Protocol (FastMCP)** via standard academic URI schemes:
-- `notes://courses/{id}/search?query={q}`
-- `rubric://assignments/{id}`
-- `assignment://submissions/{id}`
-- `milestones://teams/{id}`
-
-### 3. Dual-Tier Mathematical Determinism
-To eliminate AI hallucination in arithmetic, all mark calculations, late penalty percentages, and grade aggregations are computed exclusively inside typed Python functions rather than through LLM prompt engineering.
-
-### 4. Human-in-the-Loop Faculty Approval Gate
-Draft evaluations produced by AI agents remain in an unreleased staging state (`DRAFT` $\to$ `PENDING`). Final marks cannot be viewed by students until a faculty member explicitly reviews, modifies (if desired), and signs off on the grade.
+- **Backend:** Python 3.12+, FastAPI, Uvicorn, Pydantic v2, SQLAlchemy
+- **Agents & AI:** LangGraph, LangChain, Google Gemini API, FastMCP
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons
+- **Database:** SQLite (local dev) / PostgreSQL (production ready)
+- **Vector Search:** 768-dimensional NumPy embeddings, Scikit-Learn TF-IDF
+- **Testing:** Pytest (154/154 tests passing)
 
 ---
 
-## 🛠️ Complete Tech Stack
-
-| Domain | Technologies & Libraries |
-|---|---|
-| **Backend Framework** | Python 3.12+, FastAPI, Uvicorn, Pydantic v2 |
-| **AI & Orchestration** | LangGraph, LangChain, Google Gemini API, FastMCP |
-| **Frontend Framework** | React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons |
-| **Data & Storage** | SQLite (Development), PostgreSQL (Production-ready), SQLAlchemy |
-| **Vector & Search** | NumPy vector embeddings (768-dim), Scikit-Learn TF-IDF |
-| **Testing & Quality** | Pytest, Pytest-Asyncio (154/154 automated tests passed) |
-| **Containerization** | Docker, Docker Compose |
-
----
-
-## 🚀 Quickstart & Local Setup
+## Getting Started
 
 ### Prerequisites
-- **Python 3.12+**
-- **Node.js 18+ & npm**
-- **Google Gemini API Key** ([Get a key here](https://aistudio.google.com/))
+- Python 3.12 or newer
+- Node.js 18+ and npm
+- A Google Gemini API key ([free on Google AI Studio](https://aistudio.google.com/))
 
-### 1. Clone the Repository
+### 1. Clone the repository
 ```bash
 git clone https://github.com/vaishzz-18/course-project-notes-assignment-organizer-app.git
 cd course-project-notes-assignment-organizer-app
 ```
 
-### 2. Configure Environment Variables
-Copy the example environment file and add your Gemini API key:
+### 2. Configure environment
+Copy the sample environment file:
 ```bash
 cp .env.example .env
 ```
-Edit `.env`:
+Open `.env` and paste your Gemini API key:
 ```env
 LLM_PROVIDER=gemini
-GEMINI_API_KEY=your_actual_gemini_api_key_here
+GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-3.1-flash-lite
-SECRET_KEY=generate-a-secure-random-secret
+SECRET_KEY=pick-a-secure-random-string
 ```
 
-### 3. Start the Backend API Server
+### 3. Run the backend
 ```bash
 # Windows
 start_backend.bat
@@ -241,23 +220,23 @@ start_backend.bat
 export PYTHONPATH="backend"
 python -m uvicorn api.main:app --app-dir backend --reload --port 8000
 ```
-- API Server: `http://localhost:8000`
-- Interactive Swagger Docs: `http://localhost:8000/docs`
+- API is live at `http://localhost:8000`
+- Swagger docs at `http://localhost:8000/docs`
 
-### 4. Start the Frontend React Portal
+### 4. Run the frontend
+In a separate terminal:
 ```bash
-# In a new terminal
 cd frontend
 npm install
 npm run dev
 ```
-- Web Application: `http://localhost:5173`
+- Web interface is live at `http://localhost:5173`
 
 ---
 
-## 🧪 Automated Test Suite (100% Pass Rate)
+## Testing
 
-AURA contains a comprehensive automated test suite spanning unit tests, agent behavior validation, and end-to-end integration:
+Run the full test suite with Pytest:
 
 ```bash
 pytest backend/tests/ -v
@@ -289,41 +268,38 @@ backend/tests/test_lab15.py ....................................         [100%]
 
 ---
 
-## 📚 Curriculum & Hands-on Lab Progression
+## Hands-On Labs Reference
 
-The repository includes the complete hands-on progression developed for Chapter 2 of the Agentic AI curriculum:
+The repository also includes the 14-lab progression implementing each concept step by step:
 
-| Lab Directory | Topic & Key Concept | Core Architecture Reference |
-|---|---|---|
-| [Lab 01](Assignments/Lab-01-Agent-vs-Chatbot/README.md) | Agent vs. Chatbot Planning Loop | `Clarify -> Plan -> Revise -> Lock` State Machine |
-| [Lab 02](Assignments/Lab-02-Tool-Using-Agent/README.md) | Deterministic Tool-Using Agent | Sandboxed Python Math & Statistics Tools |
-| [Lab 03](Assignments/Lab-03-Reusable-Skills/README.md) | Reusable Agent Skills | Polymorphic Lesson & Assignment Skills |
-| [Lab 04](Assignments/Lab-04-Memory-and-Retrieval/README.md) | Session Memory & Course-Isolated RAG | Vector Search & Ephemeral Session Store |
-| [Lab 05](Assignments/Lab-05-MCP-Connector/README.md) | Model Context Protocol Connector | FastMCP URI Resource Provider |
-| [Lab 06](Assignments/Lab-06-Governed-Runtime/README.md) | Governed Execution & Safety Budgets | Circuit Breakers & Token Spend Ceilings |
-| [Lab 07](Assignments/Lab-07-LangGraph-Orchestration/README.md) | Cyclic StateGraph Orchestration | Self-Healing Retry Loop & Conditional Routing |
-| [Lab 08](Assignments/Lab-08-Parallel-Swarm/README.md) | Parallel Worker Swarm | Bounded Concurrency (`asyncio.Semaphore(4)`) |
-| [Lab 09](Assignments/Lab-09-Deep-Research-and-Grounding/README.md) | Grounded Evaluation & Citation | Rubric Evidence Citation & Anti-Hallucination |
-| [Lab 10](Assignments/Lab-10-Operational-Resilience/README.md) | Fault Tolerance & Jittered Backoff | Autonomous Fault Triage & Resilient Recovery |
-| [Lab 11](Assignments/Lab-11-SDLC-Factory/README.md) | SDLC Factory & Cohort Sharding | Dual-Evaluator Consensus & Discrepancy Resolution |
-| [Lab 12](Assignments/Lab-12-Safety-and-Governance/README.md) | Enterprise Safety & Audit Immutability | SHA-256 Hash Chain & Rollback Pipeline |
-| [Lab 13](Assignments/Lab-13-Domain-Specialists/README.md) | Tri-Specialist Evaluation Tiers | Theory, Programming & Capstone Specialist Agents |
-| [Lab 14](Assignments/Lab-14-Integrated-Capstone/README.md) | Integrated Capstone Platform | Full-Stack Multi-Agent Academic OS |
-
----
-
-## 👩‍💻 Author & Project Credits
-
-Developed by **Vaishnavi Pagad** and the Team 14 engineering collective:
-
-- **Vaishnavi Pagad** — Full-Stack UI/UX, React Portal, Dashboard Architecture & Agent Integration
-  - GitHub: [@vaishzz-18](https://github.com/vaishzz-18)
-- **Amrutavarshini B** — Multi-Agent Orchestration & LangGraph Pipelines
-- **Pooja Pattar** — FastMCP Server, Connectors & API Gateways
-- **Vaishnavi Kudlamath** — Governance, Anti-Plagiarism & Verification Testing
+| Lab | Topic | Focus |
+|:---:|:---|:---|
+| [Lab 01](Assignments/Lab-01-Agent-vs-Chatbot/README.md) | Agent vs. Chatbot | Planning loop (Clarify -> Plan -> Revise -> Lock) |
+| [Lab 02](Assignments/Lab-02-Tool-Using-Agent/README.md) | Tool-Using Agent | Deterministic Python calculation tools |
+| [Lab 03](Assignments/Lab-03-Reusable-Skills/README.md) | Reusable Skills | Parameterized schemas for lesson planning |
+| [Lab 04](Assignments/Lab-04-Memory-and-Retrieval/README.md) | Memory & Retrieval | Vector embeddings vs. short-term session state |
+| [Lab 05](Assignments/Lab-05-MCP-Connector/README.md) | MCP Connector | FastMCP standard academic resource endpoints |
+| [Lab 06](Assignments/Lab-06-Governed-Runtime/README.md) | Governed Runtime | Step budgets, spend ceilings, and audit checks |
+| [Lab 07](Assignments/Lab-07-LangGraph-Orchestration/README.md) | LangGraph Workflow | Cyclic graph with retry edges and approval node |
+| [Lab 08](Assignments/Lab-08-Parallel-Swarm/README.md) | Parallel Swarm | Batch submission grading with bounded concurrency |
+| [Lab 09](Assignments/Lab-09-Deep-Research-and-Grounding/README.md) | Grounded Evaluation | Rubric evidence citations without hallucinations |
+| [Lab 10](Assignments/Lab-10-Operational-Resilience/README.md) | Operational Resilience | Self-diagnosing errors, jittered backoff, circuit breaking |
+| [Lab 11](Assignments/Lab-11-SDLC-Factory/README.md) | SDLC Factory | Multi-evaluator consensus scoring and reconciliation |
+| [Lab 12](Assignments/Lab-12-Safety-and-Governance/README.md) | Safety & Governance | Hash-chained audit records and grade rollback |
+| [Lab 13](Assignments/Lab-13-Domain-Specialists/README.md) | Domain Specialists | Theory, Programming, and Capstone evaluators |
+| [Lab 14](Assignments/Lab-14-Integrated-Capstone/README.md) | Integrated Capstone | Full end-to-end multi-agent academic system |
 
 ---
 
-## 📄 License
+## Team Members
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+- **Amrutavarshini B** (01FE23BCI024)
+- **Pooja Pattar** (01FE23BCI058)
+- **Vaishnavi Pagad** (01FE23BCI063)
+- **Vaishnavi Kudlamath** (01FE23BCI012)
+
+---
+
+## License
+
+This project is open-source under the [MIT License](LICENSE).
