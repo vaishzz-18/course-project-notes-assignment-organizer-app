@@ -7,7 +7,6 @@
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-FF6F00?style=flat-square&logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
 [![FastMCP](https://img.shields.io/badge/Protocol-FastMCP-8A2BE2?style=flat-square)](https://modelcontextprotocol.io/)
 [![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini-4285F4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev/)
-[![Tests](https://img.shields.io/badge/Tests-154%20passed-brightgreen?style=flat-square&logo=pytest&logoColor=white)]()
 
 An autonomous, agentic system built to handle the chaotic parts of running university engineering courses: keeping lecture materials version-controlled, automating initial assignment grading against detailed rubrics, checking for code plagiarism, and keeping tabs on student capstone milestones.
 
@@ -234,40 +233,6 @@ npm run dev
 
 ---
 
-## Testing
-
-Run the full test suite with Pytest:
-
-```bash
-pytest backend/tests/ -v
-```
-
-```text
-============================= test session starts =============================
-platform win32 -- Python 3.12.x, pytest-8.x.x
-collected 154 items
-
-backend/tests/test_lab1.py .....                                         [  3%]
-backend/tests/test_lab2.py .......                                       [  7%]
-backend/tests/test_lab3.py .....                                         [ 11%]
-backend/tests/test_lab4.py ......                                        [ 14%]
-backend/tests/test_lab5.py ......                                        [ 18%]
-backend/tests/test_lab6.py ........                                      [ 24%]
-backend/tests/test_lab7.py ........                                      [ 29%]
-backend/tests/test_lab8.py .......                                       [ 33%]
-backend/tests/test_lab9.py .......                                       [ 38%]
-backend/tests/test_lab10.py ........                                     [ 43%]
-backend/tests/test_lab11.py ......                                       [ 47%]
-backend/tests/test_lab12.py .........                                    [ 53%]
-backend/tests/test_lab13.py ..........                                   [ 60%]
-backend/tests/test_lab14.py ..........                                   [ 66%]
-backend/tests/test_lab15.py ....................................         [100%]
-
-============================= 154 passed in 17.37s =============================
-```
-
----
-
 ## Hands-On Labs Reference
 
 The repository also includes the 14-lab progression implementing each concept step by step:
@@ -297,9 +262,3 @@ The repository also includes the 14-lab progression implementing each concept st
 - **Pooja Pattar**
 - **Vaishnavi Pagad**
 - **Vaishnavi Kudlamath**
-
----
-
-## License
-
-This project is open-source under the [MIT License](LICENSE).
