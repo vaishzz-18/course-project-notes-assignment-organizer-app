@@ -17,10 +17,24 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.fastmcp import FastMCP
+except ImportError:
+    try:
+        from mcp.server.mcpserver import MCPServer as FastMCP
+    except ImportError:
+        FastMCP = None
 
-BASE_DIR = Path(__file__).parent.parent.parent
-DB_PATH = BASE_DIR / "data" / "organizer.db"
+try:
+    from config import get_db_path
+    DB_PATH = get_db_path()
+except Exception:
+    candidates = [
+        Path("/app/data/organizer.db"),
+        Path(__file__).resolve().parent.parent / "data" / "organizer.db",
+        Path(__file__).resolve().parent.parent.parent / "data" / "organizer.db",
+    ]
+    DB_PATH = next((p for p in candidates if p.is_file()), candidates[0])
 
 # Create FastMCP instance with instructions
 mcp = FastMCP(
