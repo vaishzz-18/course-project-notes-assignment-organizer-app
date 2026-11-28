@@ -13,8 +13,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-# Ensure data directory exists
-RUN mkdir -p /app/data
+# Ensure data directory and subdirectories exist
+RUN mkdir -p /app/data /app/data/uploads /app/data/notes /app/data/submissions
 
 EXPOSE 8000
 

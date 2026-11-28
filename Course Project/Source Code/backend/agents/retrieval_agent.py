@@ -79,7 +79,16 @@ class CourseRetrievalAgent:
     AGENT_NAME = "CourseRetrievalAgent"
 
     def __init__(self):
-        self.db_path = Path(__file__).parent.parent.parent / "data" / "organizer.db"
+        try:
+            from config import get_db_path
+            self.db_path = get_db_path()
+        except Exception:
+            candidates = [
+                Path("/app/data/organizer.db"),
+                Path(__file__).resolve().parent.parent / "data" / "organizer.db",
+                Path(__file__).resolve().parent.parent.parent / "data" / "organizer.db",
+            ]
+            self.db_path = next((p for p in candidates if p.is_file()), candidates[0])
         self._init_vector_store()
 
     def _init_vector_store(self):
@@ -91,20 +100,27 @@ class CourseRetrievalAgent:
     def _rebuild_submission_index(self):
         """Indexes all existing submissions in database for fast cosine similarity retrieval."""
         from sklearn.metrics.pairwise import cosine_similarity
-        conn = sqlite3.connect(str(self.db_path))
-        conn.row_factory = sqlite3.Row
-        c = conn.cursor()
-
-        c.execute("""
-            SELECT s.id, s.file_path, s.file_name, u.name as student_name
-            FROM submissions s
-            JOIN users u ON s.student_id = u.id
-        """)
-        rows = c.fetchall()
-        conn.close()
-
         self.archive_docs = []
         self.archive_metadata = []
+
+        if not self.db_path.is_file():
+            self.tfidf_matrix = None
+            return
+
+        try:
+            conn = sqlite3.connect(str(self.db_path))
+            conn.row_factory = sqlite3.Row
+            c = conn.cursor()
+
+            c.execute("""
+                SELECT s.id, s.file_path, s.file_name, u.name as student_name
+                FROM submissions s
+                JOIN users u ON s.student_id = u.id
+            """)
+            rows = c.fetchall()
+            conn.close()
+        except Exception:
+            rows = []
 
         for r in rows:
             fp = (r["file_path"] or "").strip()
@@ -119,7 +135,10 @@ class CourseRetrievalAgent:
             })
 
         if self.archive_docs:
-            self.tfidf_matrix = self.vectorizer.fit_transform(self.archive_docs)
+            try:
+                self.tfidf_matrix = self.vectorizer.fit_transform(self.archive_docs)
+            except Exception:
+                self.tfidf_matrix = None
         else:
             self.tfidf_matrix = None
 

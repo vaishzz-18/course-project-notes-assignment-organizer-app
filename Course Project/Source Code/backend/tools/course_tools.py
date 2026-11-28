@@ -111,7 +111,16 @@ def tool_read_notes_store(course_id: int, unit: Optional[str] = None, db_session
     Filters current versions and extracts unit-level topic taxonomies.
     """
     import sqlite3
-    db_path = Path(__file__).parent.parent.parent / "data" / "organizer.db"
+    try:
+        from config import get_db_path
+        db_path = get_db_path()
+    except Exception:
+        candidates = [
+            Path("/app/data/organizer.db"),
+            Path(__file__).resolve().parent.parent / "data" / "organizer.db",
+            Path(__file__).resolve().parent.parent.parent / "data" / "organizer.db",
+        ]
+        db_path = next((p for p in candidates if p.is_file()), candidates[0])
     
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
@@ -156,7 +165,16 @@ def tool_read_assignment_rubric(assignment_id: int) -> ReadRubricOutput:
     Typed Tool: Reads assignment definition and parses JSON rubric criteria.
     """
     import sqlite3
-    db_path = Path(__file__).parent.parent.parent / "data" / "organizer.db"
+    try:
+        from config import get_db_path
+        db_path = get_db_path()
+    except Exception:
+        candidates = [
+            Path("/app/data/organizer.db"),
+            Path(__file__).resolve().parent.parent / "data" / "organizer.db",
+            Path(__file__).resolve().parent.parent.parent / "data" / "organizer.db",
+        ]
+        db_path = next((p for p in candidates if p.is_file()), candidates[0])
 
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row

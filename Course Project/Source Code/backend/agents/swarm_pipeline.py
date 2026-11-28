@@ -39,7 +39,16 @@ from runtime.governed_runtime import AURAControlledRuntime, RuntimeBudget
 # Data Models
 # ---------------------------------------------------------------------------
 
-DB_PATH = Path(__file__).parent.parent.parent / "data" / "organizer.db"
+try:
+    from config import get_db_path
+    DB_PATH = get_db_path()
+except Exception:
+    candidates = [
+        Path("/app/data/organizer.db"),
+        Path(__file__).resolve().parent.parent / "data" / "organizer.db",
+        Path(__file__).resolve().parent.parent.parent / "data" / "organizer.db",
+    ]
+    DB_PATH = next((p for p in candidates if p.is_file()), candidates[0])
 
 
 def _query(sql: str, params: tuple = ()) -> List[Dict]:

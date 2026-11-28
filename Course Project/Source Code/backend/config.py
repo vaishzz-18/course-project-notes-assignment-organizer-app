@@ -7,13 +7,30 @@ BASE_DIR = Path(__file__).resolve().parent
 if not (BASE_DIR / "data").exists() and (BASE_DIR.parent / "data").exists():
     BASE_DIR = BASE_DIR.parent
 
+def get_db_path() -> Path:
+    candidates = [
+        Path("/app/data/organizer.db"),
+        BASE_DIR / "data" / "organizer.db",
+        Path(__file__).resolve().parent / "data" / "organizer.db",
+        Path(__file__).resolve().parent.parent / "data" / "organizer.db",
+        Path(__file__).resolve().parent.parent.parent / "data" / "organizer.db",
+    ]
+    for p in candidates:
+        if p.is_file():
+            return p
+    target = BASE_DIR / "data" / "organizer.db"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    return target
+
+DB_PATH = get_db_path()
+
 class Settings(BaseSettings):
     APP_NAME: str = "Classroom — Course Organizer"
     APP_VERSION: str = "2.0.0"
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
 
     # Primary Database (SQLite for dev fallback, PostgreSQL for production)
-    DATABASE_URL: str = os.getenv("DATABASE_URL", f"sqlite+aiosqlite:///{BASE_DIR}/data/organizer.db")
+    DATABASE_URL: str = os.getenv("DATABASE_URL", f"sqlite+aiosqlite:///{DB_PATH}")
     POSTGRES_URL: Optional[str] = os.getenv("POSTGRES_URL", None)
 
     # JWT Authentication

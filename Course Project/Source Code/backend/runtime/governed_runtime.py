@@ -67,7 +67,16 @@ class AURAControlledRuntime:
     def __init__(self, budget: Optional[RuntimeBudget] = None, gates: Optional[List[str]] = None):
         self.budget = budget or RuntimeBudget()
         self.gates = gates or ["faculty_approval_gate", "grade_publish_gate"]
-        self.db_path = Path(__file__).parent.parent.parent / "data" / "organizer.db"
+        try:
+            from config import get_db_path
+            self.db_path = get_db_path()
+        except Exception:
+            candidates = [
+                Path("/app/data/organizer.db"),
+                Path(__file__).resolve().parent.parent / "data" / "organizer.db",
+                Path(__file__).resolve().parent.parent.parent / "data" / "organizer.db",
+            ]
+            self.db_path = next((p for p in candidates if p.is_file()), candidates[0])
         self.current_step = 0
         self.current_cost = 0
         self.is_paused = False
