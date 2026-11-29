@@ -1,5 +1,8 @@
 # Course Project, Notes & Assignment Organizer
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-success?style=for-the-badge&logo=vercel&logoColor=white)](https://course-project-notes-assignment-org.vercel.app)
+[![Backend Status](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://course-project-notes-assignment.onrender.com/health)
+
 [![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115.0-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
@@ -7,6 +10,8 @@
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-FF6F00?style=flat-square&logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
 [![FastMCP](https://img.shields.io/badge/Protocol-FastMCP-8A2BE2?style=flat-square)](https://modelcontextprotocol.io/)
 [![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini-4285F4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev/)
+
+> **Live Application**: [https://course-project-notes-assignment-org.vercel.app](https://course-project-notes-assignment-org.vercel.app)
 
 An autonomous, agentic system built to handle the chaotic parts of running university engineering courses: keeping lecture materials version-controlled, automating initial assignment grading against detailed rubrics, checking for code plagiarism, and keeping tabs on student capstone milestones.
 
